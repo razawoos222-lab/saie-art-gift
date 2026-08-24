@@ -17,12 +17,12 @@ const serif = Noto_Serif_KR({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://saie.kr"),
-  title: "SAIE STUDIO DESIGN | 작가에게 꽃 선물하기",
-  description: "MOA 모바일초대장에 연결되는 SAIE STUDIO DESIGN의 작가 전용 플라워 기프트 서비스",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://moaart.pages.dev"),
+  title: "차화 디자인 스튜디오 with MOA | 전시를 위한 꽃과 공간 디자인",
+  description: "MOA 모바일 초대장에서 연결되는 차화 디자인 스튜디오의 전시 공간 플라워 디자인 서비스",
   openGraph: {
-    title: "SAIE STUDIO DESIGN",
-    description: "작가와 갤러리에 어울리는 꽃을 모아 초대장에서 바로 보내세요.",
+    title: "차화 디자인 스튜디오 with MOA",
+    description: "작가와 갤러리의 전시 장면에 어울리는 꽃과 공간 디자인을 만나보세요.",
     images: ["/og.png"],
   },
   twitter: { card: "summary_large_image" },
