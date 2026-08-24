@@ -12,13 +12,13 @@ async function render(path = "/") {
   );
 }
 
-test("server-renders the SAIE artist gift storefront", async () => {
+test("server-renders the Chahwa exhibition flower storefront", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /SAIE STUDIO DESIGN|작가의 순간/);
-  assert.match(html, /MOA × SAIE|작가에게 꽃 선물하기/);
-  assert.match(html, /hero-saie-art-gift\.png/);
+  assert.match(html, /차화 디자인 스튜디오|전시의 첫 장면을/);
+  assert.match(html, /CHAHWA DESIGN STUDIO|오프닝 테이블꽃/);
+  assert.match(html, /hero-cha-hwa\.png/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/i);
 });

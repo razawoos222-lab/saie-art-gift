@@ -10,9 +10,17 @@ const ALL_FILTER = "전체";
 export function ProductCatalog() {
   const { content } = useSiteContent();
   const { hasInvite, invite } = useMoaInvite();
-  const filters = useMemo(() => [ALL_FILTER, ...Array.from(new Set(content.products.map((product) => product.category)))], [content.products]);
+  const orderedProducts = useMemo(() => {
+    const priority = ["오프닝 테이블꽃", "전시 선물", "작가 선물", "갤러리 행사", "조화시공", "격식 선물"];
+    return [...content.products].sort((a, b) => {
+      const aIndex = priority.indexOf(a.category);
+      const bIndex = priority.indexOf(b.category);
+      return (aIndex < 0 ? priority.length : aIndex) - (bIndex < 0 ? priority.length : bIndex);
+    });
+  }, [content.products]);
+  const filters = useMemo(() => [ALL_FILTER, ...Array.from(new Set(orderedProducts.map((product) => product.category)))], [orderedProducts]);
   const [active, setActive] = useState(ALL_FILTER);
-  const visible = active === ALL_FILTER ? content.products : content.products.filter((product) => product.category === active);
+  const visible = active === ALL_FILTER ? orderedProducts : orderedProducts.filter((product) => product.category === active);
 
   return (
     <>

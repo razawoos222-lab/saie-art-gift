@@ -2,177 +2,96 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { displayPrice } from "../lib/products";
+import { displayPrice, type Product } from "../lib/products";
 import { useSiteContent } from "./SiteContentContext";
+
+const openingSlugs = ["gallery-table-object", "gallery-event-object", "artist-table-bouquet", "gallery-entry-object"];
+
+function ProductTile({ product, featured = false }: { product: Product; featured?: boolean }) {
+  return (
+    <Link className={`catalog-tile ${featured ? "catalog-tile-featured" : ""}`} href={`/products/${product.slug}`}>
+      <div className="catalog-tile-image">
+        <img src={product.image} alt={product.name} />
+        {product.tag && <span>{product.tag}</span>}
+      </div>
+      <div className="catalog-tile-copy">
+        <small>{product.category}</small>
+        <h3>{product.name}</h3>
+        <p>{product.summary}</p>
+        <strong>{displayPrice(product)}</strong>
+      </div>
+    </Link>
+  );
+}
 
 export function HomeExperience() {
   const { content } = useSiteContent();
-  const featured = content.products[0];
   const heroStyle = content.heroStyle;
   const heroCssVars = {
     "--hero-title-size": `${heroStyle.titleSize}px`,
     "--hero-title-line-height": heroStyle.titleLineHeight,
-    "--hero-subtitle-size": `${heroStyle.subtitleSize}px`,
     "--hero-body-size": `${heroStyle.bodySize}px`,
     "--hero-body-line-height": heroStyle.bodyLineHeight,
-    "--hero-text-gap": `${heroStyle.textGap}px`,
     "--hero-image-height": `${heroStyle.imageHeight}px`,
-    "--hero-image-saturation": `${heroStyle.imageSaturation}%`,
   } as CSSProperties;
+  const openingProducts = openingSlugs
+    .map((slug) => content.products.find((product) => product.slug === slug))
+    .filter((product): product is Product => Boolean(product));
+  const openingSet = new Set(openingProducts.map((product) => product.slug));
+  const otherProducts = content.products.filter((product) => !openingSet.has(product.slug));
 
   return (
-    <main className="art-gift">
-      <section className="art-hero" style={heroCssVars}>
-        <div className="art-hero-copy">
+    <main className="art-gift chahwa-home">
+      <section className="chahwa-hero" style={heroCssVars}>
+        <div className="chahwa-hero-copy">
           <p className="art-kicker">{content.heroEyebrow}</p>
           <h1>{content.heroTitle}</h1>
-          <strong>{content.serviceSubtitle}</strong>
-          <p>{content.heroBody}</p>
-          <Link className="art-button" href="/gift">
-            {content.ctaLabel}
-          </Link>
+          <p className="chahwa-hero-subtitle">{content.serviceSubtitle}</p>
+          <p className="chahwa-hero-body">{content.heroBody}</p>
+          <div className="button-row">
+            <Link className="art-button" href="#opening-table">{content.ctaLabel}</Link>
+            <Link className="chahwa-text-link" href="/faq">주문 안내 보기 <span>↗</span></Link>
+          </div>
         </div>
-        <div className="art-hero-image">
-          <img src={content.heroImage} alt="작가에게 보내는 갤러리 플라워 오브제" />
-        </div>
-      </section>
-
-      <section className="art-benefit-panel">
-        <div className="benefit-title">
-          <span />
-          <strong>{content.benefitsTitle}</strong>
-          <span />
-        </div>
-        <div className="benefit-grid">
-          {content.benefits.map((benefit) => (
-            <article key={benefit.title}>
-              <h2>{benefit.title}</h2>
-              <p>{benefit.body}</p>
-            </article>
-          ))}
+        <div className="chahwa-hero-image">
+          <img src={content.heroImage} alt="차화 디자인 스튜디오의 전시 공간 플라워 디자인" />
+          <span>FLOWER &amp; SPACE DESIGN FOR EXHIBITIONS</span>
         </div>
       </section>
 
-      <section className="artist-gift-showcase">
-        <div className="artist-gift-head">
-          <p className="art-kicker">{content.serviceName}</p>
-          <h2>작가에게 꽃 선물하기</h2>
-          <p>
-            꽃이 작품보다 먼저 보이지 않도록, 낮은 채도와 정돈된 형태의 구성만 제안합니다. 작가 선물,
-            오프닝 리셉션, 갤러리 조화시공까지 전시 상황에 맞게 선택할 수 있습니다.
-          </p>
+      <section className="chahwa-intro-strip" aria-label="차화 디자인 스튜디오 소개">
+        <strong>작품과 공간 사이, 조용하지만 분명한 한 장면</strong>
+        <p>오프닝 테이블꽃 · 작가 선물 · 갤러리 오브제 · 행사 설치</p>
+        <span>MOA 초대장 연결 주문 10% 할인</span>
+      </section>
+
+      <section className="chahwa-catalog-section" id="opening-table">
+        <div className="catalog-heading">
+          <div><p className="art-kicker">01 / OPENING TABLE</p><h2>오프닝 테이블꽃</h2></div>
+          <p>방명록과 리셉션 테이블에 놓이는 낮고 정돈된 구성부터 시작합니다.</p>
         </div>
-        <div className="artist-gift-grid">
-          {content.products.map((product) => (
-            <Link className="artist-gift-card" href={`/products/${product.slug}`} key={product.slug}>
-              <img src={product.image} alt={product.name} />
-              <span>{product.category}</span>
-              <strong>{product.name}</strong>
-              <p>{product.summary}</p>
-              <em>{displayPrice(product)}</em>
-            </Link>
-          ))}
+        <div className="opening-grid">
+          {openingProducts.map((product, index) => <ProductTile key={product.slug} product={product} featured={index === 0} />)}
         </div>
       </section>
 
-      <section className="phone-flow">
-        <div className="flow-title">
-          <span />
-          <h2>{content.stepsTitle}</h2>
-          <span />
+      <section className="chahwa-catalog-section chahwa-catalog-secondary">
+        <div className="catalog-heading">
+          <div><p className="art-kicker">02 / COLLECTION</p><h2>전시를 위한 전체 구성</h2></div>
+          <p>작가에게 전하는 꽃부터 갤러리 행사와 장기 설치까지 한 번에 살펴보세요.</p>
         </div>
-        <div className="phone-grid">
-          {content.steps.map((step, index) => (
-            <article className="phone-step" key={step.number}>
-              <div className="phone-frame">
-                {index === 0 && (
-                  <div className="phone-screen invite-screen">
-                    <p>MOA Invitation</p>
-                    <h3>시간의 결</h3>
-                    <span>by Artist Kim</span>
-                    <small>Gallery MOA</small>
-                    <button>작가에게 꽃 선물하기</button>
-                  </div>
-                )}
-                {index === 1 && featured && (
-                  <div className="phone-screen product-screen">
-                    <img src={featured.image} alt="" />
-                    <h3>{featured.name}</h3>
-                    <p>{featured.summary}</p>
-                    <strong>{displayPrice(featured)}</strong>
-                    <button>이 선물로 보내기</button>
-                  </div>
-                )}
-                {index === 2 && (
-                  <div className="phone-screen message-screen">
-                    <h3>전시 정보</h3>
-                    <dl>
-                      <div>
-                        <dt>전시명</dt>
-                        <dd>시간의 결</dd>
-                      </div>
-                      <div>
-                        <dt>작가명</dt>
-                        <dd>Artist Kim</dd>
-                      </div>
-                      <div>
-                        <dt>갤러리</dt>
-                        <dd>Gallery MOA</dd>
-                      </div>
-                    </dl>
-                    <label>메시지 카드</label>
-                    <p className="textarea">전시 오픈을 진심으로 축하드립니다.</p>
-                    <button>메시지 작성</button>
-                  </div>
-                )}
-                {index === 3 && featured && (
-                  <div className="phone-screen pay-screen">
-                    <h3>주문 접수</h3>
-                    <dl>
-                      <div>
-                        <dt>상품</dt>
-                        <dd>{featured.name}</dd>
-                      </div>
-                      <div>
-                        <dt>할인</dt>
-                        <dd>초대장 링크 10%</dd>
-                      </div>
-                      <div>
-                        <dt>상태</dt>
-                        <dd>제작 확인 대기</dd>
-                      </div>
-                    </dl>
-                    <button>주문 접수하기</button>
-                  </div>
-                )}
-              </div>
-              <p className="step-number">{step.number}</p>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </article>
-          ))}
-        </div>
+        <div className="catalog-grid">{otherProducts.map((product) => <ProductTile key={product.slug} product={product} />)}</div>
       </section>
 
-      <section className="home-review-section">
-        <div className="artist-gift-head">
-          <p className="art-kicker">REVIEW</p>
-          <h2>고객 리뷰</h2>
-        </div>
-        <div className="home-review-grid">
-          {content.reviews.map((review) => (
-            <article key={`${review.name}-${review.context}`}>
-              <p>{review.body}</p>
-              <strong>{review.name}</strong>
-              <span>{review.context}</span>
-            </article>
-          ))}
-        </div>
+      <section className="chahwa-service-row">
+        {content.benefits.slice(0, 4).map((benefit, index) => (
+          <article key={benefit.title}><span>0{index + 1}</span><h3>{benefit.title}</h3><p>{benefit.body}</p></article>
+        ))}
       </section>
 
-      <section className="art-closing">
-        <h2>{content.brandName}</h2>
-        <p>For the artist and the gallery, from the invitation.</p>
+      <section className="chahwa-closing">
+        <div><p className="art-kicker">WITH MOA</p><h2>초대장에서 시작해<br />전시 공간에 도착합니다.</h2></div>
+        <Link className="art-button" href="/gift">상품 전체 보기 <span>↗</span></Link>
       </section>
     </main>
   );

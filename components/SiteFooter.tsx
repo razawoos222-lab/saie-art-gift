@@ -11,7 +11,7 @@ export function SiteFooter() {
       <div className="footer-inner">
         <div>
           <p className="footer-title">{content.brandName}</p>
-          <p>{content.serviceSubtitle}</p>
+          <p>{content.serviceSubtitle} · with MOA</p>
         </div>
         <div className="footer-links">
           <Link href="/gift">꽃 선택</Link>

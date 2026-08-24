@@ -10,11 +10,12 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link href="/gift" className="brand" title={content.brandKoreanName}>
-        {content.brandName}
+        <span>{content.brandName}</span>
+        <small>with MOA</small>
       </Link>
       <nav className="nav" aria-label="주요 메뉴">
         <Link href="/gift" className="nav-action">
-          선물 선택
+          상품 보기
         </Link>
         <Link href="/order-lookup">주문조회</Link>
         <Link href="/login">로그인</Link>

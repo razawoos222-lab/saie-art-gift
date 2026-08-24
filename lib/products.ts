@@ -130,8 +130,8 @@ export const products: Product[] = [
   },
   {
     slug: "gallery-table-object",
-    name: "갤러리 테이블 오브제",
-    category: "전시 선물",
+    name: "오프닝 테이블꽃",
+    category: "오프닝 테이블꽃",
     price: 140000,
     priceNote: "140,000원~",
     summary: "리셉션과 방명록 테이블을 위한 플라워 오브제",
